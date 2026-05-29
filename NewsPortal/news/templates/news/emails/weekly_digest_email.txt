@@ -1,0 +1,12 @@
+Здравствуйте, {{ user.get_full_name|default:user.username }}!
+
+За прошедшую неделю в категории "{{ category.name }}" появились новые статьи:
+
+{% for p in posts %}
+- {{ p.title }} — {{ site }}{{ p.get_absolute_url }}
+{% endfor %}
+
+Перейдите по ссылке, чтобы прочитать интересные материалы.
+
+С уважением,
+Команда NewsPortal

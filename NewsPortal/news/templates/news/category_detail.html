@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Категория: {{ object.name }}</h1>
+
+{% if user.is_authenticated %}
+    {% if user.category_subscriptions.filter(category=object).exists %}
+        <form action="{% url 'news:unsubscribe' object.id %}" method="post">{% csrf_token %}
+            <button type="submit">Отписаться</button>
+        </form>
+    {% else %}
+        <form action="{% url 'news:subscribe' object.id %}" method="post">{% csrf_token %}
+            <button type="submit">Подписаться</button>
+        </form>
+    {% endif %}
+{% else %}
+    <p><a href="/admin/login/?next={{ request.path }}">Войдите</a>, чтобы подписаться</p>
+{% endif %}
+
+<h2>Статьи</h2>
+<ul>
+{% for p in posts %}
+    <li><a href="{% url 'news:post_detail' p.slug %}">{{ p.title }}</a> — {{ p.created_at }}</li>
+{% empty %}
+    <li>Нет статей</li>
+{% endfor %}
+</ul>
+{% endblock %}

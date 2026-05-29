@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object.title }}</h1>
+<p>Категория: <a href="{% url 'news:category_detail' object.category.slug %}">{{ object.category.name }}</a></p>
+<p>Автор: {{ object.author.get_full_name|default:object.author.username }}</p>
+<hr>
+<div>{{ object.content|linebreaks }}</div>
+{% endblock %}

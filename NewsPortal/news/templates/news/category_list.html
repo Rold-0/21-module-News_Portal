@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Категории</h1>
+<ul>
+{% for cat in categories %}
+    <li><a href="{% url 'news:category_detail' cat.slug %}">{{ cat.name }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

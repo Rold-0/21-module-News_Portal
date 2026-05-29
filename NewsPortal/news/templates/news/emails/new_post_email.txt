@@ -1,0 +1,12 @@
+Здравствуйте, {{ user.get_full_name|default:user.username }}!
+
+В категории "{{ post.category.name }}" опубликована новая статья:
+
+{{ post.title }}
+
+Краткое содержание:
+{{ post.short_content|default:post.content|truncatechars:300 }}
+
+Читать полностью: {{ url }}
+
+Спасибо, что читаете NewsPortal.
